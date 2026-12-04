@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Code2, Mail, MapPin } from "lucide-react";
 import PortfolioNav from "../components/portfolio-nav";
+import ThemeToggle from "../components/theme-toggle";
 
 export const metadata: Metadata = {
   title: "Contact — Lin Yen Cheng",
@@ -16,7 +17,10 @@ export default function ContactPage() {
             <span className="text-[16px] font-semibold tracking-tight text-[#93c5fd]">林彥呈</span>
             <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">/ YEN CHENG</span>
           </div>
-          <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">LOC: TPE / UTC+8</span>
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">LOC: TPE / UTC+8</span>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -28,18 +32,18 @@ export default function ContactPage() {
         </section>
 
         <section className="grid gap-3 md:grid-cols-2" aria-label="Contact channels">
-          <a className="group flex min-h-32 flex-col justify-between border border-[#48454f] bg-[#1f1f26] p-5 transition-colors hover:border-[#555555] hover:bg-[#393939]" href="mailto:contact@lin-yen-cheng.dev">
+          <a className="group flex min-h-32 flex-col justify-between border border-[#48454f] bg-[#1f1f26] p-5 transition-colors hover:border-[#555555] hover:bg-[#393939]" href="mailto:ivan0402.lin@gmail.com">
             <Mail size={22} className="text-[#918f9f] group-hover:text-blue-400" />
             <div className="flex items-end justify-between">
-              <div><p className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">EMAIL</p><p className="mt-1 font-mono text-[14px] text-blue-400">contact@lin-yen-cheng.dev</p></div>
+              <div><p className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">EMAIL</p><p className="mt-1 font-mono text-[14px] text-blue-400">ivan0402.lin@gmail.com</p></div>
               <ArrowUpRight size={18} className="text-[#918f9f] group-hover:text-blue-400" />
             </div>
           </a>
 
-          <a className="group flex min-h-32 flex-col justify-between border border-[#48454f] bg-[#1f1f26] p-5 transition-colors hover:border-[#555555] hover:bg-[#393939]" href="https://github.com/lin-yen-cheng" target="_blank" rel="noopener noreferrer">
+          <a className="group flex min-h-32 flex-col justify-between border border-[#48454f] bg-[#1f1f26] p-5 transition-colors hover:border-[#555555] hover:bg-[#393939]" href="https://github.com/ivanlin0402" target="_blank" rel="noopener noreferrer">
             <Code2 size={22} className="text-[#918f9f] group-hover:text-blue-400" />
             <div className="flex items-end justify-between">
-              <div><p className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">GITHUB</p><p className="mt-1 font-mono text-[14px] text-blue-400">github.com/lin-yen-cheng</p></div>
+              <div><p className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">GITHUB</p><p className="mt-1 font-mono text-[14px] text-blue-400">https://github.com/ivanlin0402</p></div>
               <ArrowUpRight size={18} className="text-[#918f9f] group-hover:text-blue-400" />
             </div>
           </a>

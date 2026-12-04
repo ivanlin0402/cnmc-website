@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import PortfolioNav from "./components/portfolio-nav";
-import { ArrowUpRight, Code2, Mail, PersonStanding, Terminal } from "lucide-react";
+import ThemeToggle from "./components/theme-toggle";
+import { ArrowUpRight, Code2, Mail, Terminal } from "lucide-react";
 
 const translations = {
   en: {
@@ -16,7 +17,7 @@ const translations = {
     latency: "P95 LATENCY",
     section: "SECTION 01",
     works: "SELECTED WORKS",
-    artifacts: "8 ARTIFACTS",
+    artifacts: "9 ARTIFACTS",
     capabilities: "CAPABILITIES",
     communications: "COMMUNICATIONS",
     ping: "PING SERVERS",
@@ -37,7 +38,7 @@ const translations = {
     latency: "P95 延遲響應",
     section: "第一章節",
     works: "精選作品",
-    artifacts: "8 個項目",
+    artifacts: "9 個項目",
     capabilities: "專業技能",
     communications: "聯絡方式",
     ping: "伺服器在線",
@@ -58,6 +59,7 @@ const projects = [
   ["06", "NET", "Relay Grid", "GO"],
   ["07", "API", "Ledger API", "REST"],
   ["08", "OPS", "Observe", "OTEL"],
+  ["09", "PLATFORM", "Deploy Kit", "CLOUD"],
 ] as const;
 
 export default function Portfolio() {
@@ -89,9 +91,10 @@ export default function Portfolio() {
                 className={`cursor-pointer px-2.5 py-1 font-medium transition-colors ${lang === "tc" ? "rounded-md border border-blue-500/30 bg-[#1e3a8a] text-white" : "text-[#918f9f] hover:text-[#e4e1eb]"}`}
               >繁中</button>
             </div>
-            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-blue-500/40 bg-[#1e3a8a]">
-              <PersonStanding size={18} aria-hidden="true" />
+            <div className="flex h-8 min-w-14 items-center justify-center rounded-md border border-blue-400/50 bg-blue-950 px-2 font-mono text-[10px] font-bold tracking-[0.12em] text-blue-300 shadow-[0_0_12px_rgba(96,165,250,0.12)]" aria-label="CNMC">
+              CNMC
             </div>
+            <ThemeToggle />
           </div>
         </div>
       </header>
@@ -138,19 +141,6 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section className="my-4 grid grid-cols-3 gap-1">
-          {[
-            ["08+", t.oss],
-            ["99.9%", t.sla],
-            ["<40ms", t.latency],
-          ].map(([value, label]) => (
-            <div key={label} className="flex min-h-[70px] flex-col justify-center border border-[#2a2a36] bg-[#1f1f26] p-2 transition-colors hover:border-blue-500/40">
-              <span className="text-[24px] font-bold leading-[30px] text-blue-400">{value}</span>
-              <span className="text-[10px] font-semibold leading-[14px] tracking-[0.08em] text-[#918f9f]">{label}</span>
-            </div>
-          ))}
-        </section>
-
         <section id="projects" className="mt-4">
           <div className="mb-2 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -160,7 +150,7 @@ export default function Portfolio() {
             </div>
             <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">{t.artifacts}</span>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
             {projects.map(([index, category, title, stack]) => (
               <article key={index} tabIndex={0} className="group relative aspect-square cursor-pointer overflow-hidden border border-[#2a2a36] bg-[#343535] transition-[background-color,border-color] duration-150 hover:border-[#555555] hover:bg-[#393939] focus-visible:border-[#555555] focus-visible:bg-[#393939]">
                 <div className="absolute inset-0 flex flex-col justify-between p-4 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -186,12 +176,12 @@ export default function Portfolio() {
           <div className="flex flex-col gap-1">
             <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">{t.communications}</span>
             <div className="mt-1 flex flex-col gap-2 sm:flex-row">
-              <a className="group flex flex-1 items-center justify-between border border-[#2a2a36] bg-[#1f1f26] px-4 py-3 transition-colors hover:border-blue-500/40 hover:bg-[#2a2931]" href="mailto:contact@lin-yen-cheng.dev">
-                <span className="flex items-center gap-2"><Mail size={18} className="text-[#918f9f] group-hover:text-blue-400" /><span className="font-mono text-[12px] text-blue-400">contact@lin-yen-cheng.dev</span></span>
+              <a className="group flex flex-1 items-center justify-between border border-[#2a2a36] bg-[#1f1f26] px-4 py-3 transition-colors hover:border-blue-500/40 hover:bg-[#2a2931]" href="mailto:ivan0402.lin@gmail.com">
+                <span className="flex items-center gap-2"><Mail size={18} className="text-[#918f9f] group-hover:text-blue-400" /><span className="font-mono text-[12px] text-blue-400">ivan0402.lin@gmail.com</span></span>
                 <ArrowUpRight size={16} className="text-[#918f9f] group-hover:text-blue-400" />
               </a>
-              <a className="group flex flex-1 items-center justify-between border border-[#2a2a36] bg-[#1f1f26] px-4 py-3 transition-colors hover:border-blue-500/40 hover:bg-[#2a2931]" href="https://github.com/lin-yen-cheng" target="_blank" rel="noopener noreferrer">
-                <span className="flex items-center gap-2"><Code2 size={18} className="text-[#918f9f] group-hover:text-blue-400" /><span className="font-mono text-[12px] text-blue-400">github.com/lin-yen-cheng</span></span>
+              <a className="group flex flex-1 items-center justify-between border border-[#2a2a36] bg-[#1f1f26] px-4 py-3 transition-colors hover:border-blue-500/40 hover:bg-[#2a2931]" href="https://github.com/ivanlin0402" target="_blank" rel="noopener noreferrer">
+                <span className="flex items-center gap-2"><Code2 size={18} className="text-[#918f9f] group-hover:text-blue-400" /><span className="font-mono text-[12px] text-blue-400">https://github.com/ivanlin0402</span></span>
                 <ArrowUpRight size={16} className="text-[#918f9f] group-hover:text-blue-400" />
               </a>
             </div>

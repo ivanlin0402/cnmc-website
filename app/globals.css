@@ -47,3 +47,42 @@ button {
 ::-webkit-scrollbar {
   display: none;
 }
+
+html[data-theme="light"] {
+  background: #f4f6fb;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  background: #f4f6fb;
+  color: #1f2937;
+}
+
+html[data-theme="light"] .bg-\[\#13131a\] {
+  background-color: #f4f6fb !important;
+}
+
+html[data-theme="light"] .bg-\[\#13131a\]\/90,
+html[data-theme="light"] .bg-\[\#1f1f26\],
+html[data-theme="light"] .bg-\[\#1b1b22\],
+html[data-theme="light"] .bg-\[\#343535\],
+html[data-theme="light"] .bg-\[\#393939\],
+html[data-theme="light"] .bg-\[\#0e0e14\] {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .text-\[\#e4e1eb\],
+html[data-theme="light"] .text-\[\#c7c5d5\] {
+  color: #253044 !important;
+}
+
+html[data-theme="light"] .text-\[\#918f9f\] {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .border-\[\#2a2a36\],
+html[data-theme="light"] .border-\[\#48454f\],
+html[data-theme="light"] .border-\[\#2a2a36\]\/60,
+html[data-theme="light"] .border-\[\#2a2a36\]\/40 {
+  border-color: #dbe1ea !important;
+}

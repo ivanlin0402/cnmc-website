@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PortfolioNav from "../components/portfolio-nav";
+import ThemeToggle from "../components/theme-toggle";
 
 export const metadata: Metadata = {
   title: "Timeline — Lin Yen Cheng",
@@ -22,7 +23,10 @@ export default function TimelinePage() {
             <span className="text-[16px] font-semibold tracking-tight text-[#93c5fd]">林彥呈</span>
             <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">/ YEN CHENG</span>
           </div>
-          <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">LOC: TPE / UTC+8</span>
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">LOC: TPE / UTC+8</span>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
