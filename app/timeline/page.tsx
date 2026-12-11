@@ -32,8 +32,7 @@ export default function TimelinePage() {
 
       <main className="mx-auto w-full max-w-[1200px] px-5 pb-28 pt-24 md:px-12">
         <section className="mb-8">
-          <p className="mb-2 text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">SECTION 02 / HISTORY</p>
-          <h1 className="text-[36px] font-bold leading-[44px] tracking-[-0.02em] text-[#93c5fd] md:text-[56px] md:leading-[64px]">Engineering Timeline</h1>
+          <h1 className="text-[36px] font-bold leading-[44px] tracking-[-0.02em] text-[#93c5fd] md:text-[56px] md:leading-[64px]">程式歷程</h1>
         </section>
 
         <section className="border-t border-[#48454f]" aria-label="Career timeline">

@@ -18,6 +18,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   background: #13131a;
 }
 
@@ -85,4 +86,8 @@ html[data-theme="light"] .border-\[\#48454f\],
 html[data-theme="light"] .border-\[\#2a2a36\]\/60,
 html[data-theme="light"] .border-\[\#2a2a36\]\/40 {
   border-color: #dbe1ea !important;
+}
+
+[id] {
+  scroll-margin-top: 5rem;
 }

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import PortfolioNav from "./components/portfolio-nav";
 import ThemeToggle from "./components/theme-toggle";
-import { ArrowUpRight, Code2, Mail, Terminal } from "lucide-react";
+import { Terminal } from "lucide-react";
 
 const translations = {
   en: {
@@ -11,7 +11,7 @@ const translations = {
     subtitle: "DEVELOPER · PROGRAMMER · CREATOR",
     philosophyTag: "STMT // CORE_PHILOSOPHY",
     headline: "I'M A CODER.",
-    philosophy: "Designing performant distributed systems, crisp developer tooling, and mathematically restrained user experiences.",
+    philosophy: "MAINLY A GAME DEVELOPER. STILL STUDYING FURTHER ABOUT CODING",
     oss: "PRODUCTION OSS",
     sla: "SLA BENCHMARK",
     latency: "P95 LATENCY",
@@ -32,7 +32,7 @@ const translations = {
     subtitle: "開發者 · 程式設計師 · 創作者",
     philosophyTag: "理念 // 核心思維",
     headline: "我是一名程式設計師。",
-    philosophy: "專注於高性能分散式系統架構、極簡工程開發工具，與純粹理性的使用者體驗。",
+    philosophy: "主要為一位遊戲開發者，仍在深入學習程式設計。",
     oss: "生產級開源專案",
     sla: "服務可用性指標",
     latency: "P95 延遲響應",
@@ -50,22 +50,9 @@ const translations = {
   },
 } as const;
 
-const projects = [
-  ["01", "CORE", "Signal Mesh", "TYPE-RUST"],
-  ["02", "SYSTEM", "Edge Runtime", "WASM"],
-  ["03", "DATA", "Vector Store", "POSTGRES"],
-  ["04", "DEVEX", "Forge CLI", "NODE.JS"],
-  ["05", "UI", "Zero UI", "REACT"],
-  ["06", "NET", "Relay Grid", "GO"],
-  ["07", "API", "Ledger API", "REST"],
-  ["08", "OPS", "Observe", "OTEL"],
-  ["09", "PLATFORM", "Deploy Kit", "CLOUD"],
-] as const;
-
 export default function Portfolio() {
   const [lang, setLang] = useState<"en" | "tc">("en");
   const [diagnostics, setDiagnostics] = useState(false);
-  const [ping, setPing] = useState(false);
   const t = translations[lang];
 
   return (
@@ -140,29 +127,6 @@ export default function Portfolio() {
             )}
           </div>
         </section>
-
-        <section id="projects" className="mt-4">
-          <div className="mb-2 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">{t.section}</span>
-              <span className="text-[#918f9f]">/</span>
-              <h2 className="text-[16px] font-semibold text-blue-400">{t.works}</h2>
-            </div>
-            <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">{t.artifacts}</span>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-            {projects.map(([index, category, title, stack]) => (
-              <article key={index} tabIndex={0} className="group relative aspect-square cursor-pointer overflow-hidden border border-[#2a2a36] bg-[#343535] transition-[background-color,border-color] duration-150 hover:border-[#555555] hover:bg-[#393939] focus-visible:border-[#555555] focus-visible:bg-[#393939]">
-                <div className="absolute inset-0 flex flex-col justify-between p-4 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <div className="flex justify-between text-[10px] font-semibold tracking-[0.08em] text-[#c7c5d5]"><span>{index} / {category}</span><ArrowUpRight size={16} /></div>
-                  <div><h3 className="text-[20px] font-semibold">{title}</h3><p className="mt-1 text-[12px] text-[#c7c5d5]">Production system artifact</p></div>
-                  <span className="self-start border border-[#48454f] bg-[#150e73] px-2 py-1 text-[10px] font-semibold tracking-[0.08em] text-[#c7c5d5]">{stack}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section className="mt-6 flex flex-col gap-2 border border-[#2a2a36] bg-[#1b1b22] p-4">
           <div className="flex items-center justify-between"><span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">{t.capabilities}</span><span className="font-mono text-[10px] font-medium text-blue-400">SPEC_V4</span></div>
           <div className="flex flex-wrap gap-1.5">
@@ -171,28 +135,6 @@ export default function Portfolio() {
             ))}
           </div>
         </section>
-
-        <footer id="contact" className="mt-10 flex flex-col gap-4 pt-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">{t.communications}</span>
-            <div className="mt-1 flex flex-col gap-2 sm:flex-row">
-              <a className="group flex flex-1 items-center justify-between border border-[#2a2a36] bg-[#1f1f26] px-4 py-3 transition-colors hover:border-blue-500/40 hover:bg-[#2a2931]" href="mailto:ivan0402.lin@gmail.com">
-                <span className="flex items-center gap-2"><Mail size={18} className="text-[#918f9f] group-hover:text-blue-400" /><span className="font-mono text-[12px] text-blue-400">ivan0402.lin@gmail.com</span></span>
-                <ArrowUpRight size={16} className="text-[#918f9f] group-hover:text-blue-400" />
-              </a>
-              <a className="group flex flex-1 items-center justify-between border border-[#2a2a36] bg-[#1f1f26] px-4 py-3 transition-colors hover:border-blue-500/40 hover:bg-[#2a2931]" href="https://github.com/ivanlin0402" target="_blank" rel="noopener noreferrer">
-                <span className="flex items-center gap-2"><Code2 size={18} className="text-[#918f9f] group-hover:text-blue-400" /><span className="font-mono text-[12px] text-blue-400">https://github.com/ivanlin0402</span></span>
-                <ArrowUpRight size={16} className="text-[#918f9f] group-hover:text-blue-400" />
-              </a>
-            </div>
-          </div>
-          <div className="flex items-center justify-between border-t border-[#2a2a36]/40 pt-2">
-            <button type="button" onClick={() => { setPing(true); window.setTimeout(() => setPing(false), 2500); }} className="flex cursor-pointer items-center gap-1.5 text-[10px] font-semibold tracking-[0.08em] text-[#918f9f] hover:text-blue-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-400" /><span>{ping ? t.pong : t.ping}</span>
-            </button>
-            <span className="max-w-[55%] text-right text-[10px] font-semibold uppercase tracking-[0.08em] text-[#918f9f]">© 2026 LIN YEN CHENG. ALL RIGHTS RESERVED.</span>
-          </div>
-        </footer>
       </main>
 
       <PortfolioNav />

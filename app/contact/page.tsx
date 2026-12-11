@@ -27,15 +27,14 @@ export default function ContactPage() {
       <main className="mx-auto w-full max-w-[1200px] px-5 pb-28 pt-24 md:px-12">
         <section className="mb-8">
           <p className="mb-2 text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">SECTION 03 / COMMUNICATIONS</p>
-          <h1 className="text-[36px] font-bold leading-[44px] tracking-[-0.02em] text-[#93c5fd] md:text-[56px] md:leading-[64px]">Start a conversation.</h1>
-          <p className="mt-3 max-w-xl text-[16px] leading-[26px] text-[#c7c5d5]">Available for Q2/Q3 engineering collaborations, systems architecture, and developer platform work.</p>
+          <h1 className="text-[36px] font-bold leading-[44px] tracking-[-0.02em] text-[#93c5fd] md:text-[56px] md:leading-[64px]">我的聯繫方式</h1>
         </section>
 
         <section className="grid gap-3 md:grid-cols-2" aria-label="Contact channels">
           <a className="group flex min-h-32 flex-col justify-between border border-[#48454f] bg-[#1f1f26] p-5 transition-colors hover:border-[#555555] hover:bg-[#393939]" href="mailto:ivan0402.lin@gmail.com">
             <Mail size={22} className="text-[#918f9f] group-hover:text-blue-400" />
             <div className="flex items-end justify-between">
-              <div><p className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">EMAIL</p><p className="mt-1 font-mono text-[14px] text-blue-400">ivan0402.lin@gmail.com</p></div>
+              <div><p className="text-[10px] font-semibold tracking-[0.08em] text-[#918f9f]">GMAIL</p><p className="mt-1 font-mono text-[14px] text-blue-400">ivan0402.lin@gmail.com</p></div>
               <ArrowUpRight size={18} className="text-[#918f9f] group-hover:text-blue-400" />
             </div>
           </a>
